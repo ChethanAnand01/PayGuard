@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayGuard | Payment Reliability</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-icon">P</span> PayGuard</div>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-item active" href="/">▦ &nbsp; Overview</a>
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span> Payment engine online
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">MERCHANT WORKSPACE</p>
+                <h1>Payment overview</h1>
+                <p class="subtitle">Monitor transactions and recover payment failures.</p>
+            </div>
+            <button class="refresh-btn" onclick="loadPayments()">↻ Refresh</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total transactions</p>
+                <h2 id="totalCount">0</h2>
+                <span>Recorded payments</span>
+            </div>
+            <div class="stat-card">
+                <p>Successful</p>
+                <h2 id="successCount">0</h2>
+                <span>Completed payments</span>
+            </div>
+            <div class="stat-card">
+                <p>Failed</p>
+                <h2 id="failedCount">0</h2>
+                <span>Require attention</span>
+            </div>
+            <div class="stat-card">
+                <p>Uncertain</p>
+                <h2 id="unknownCount">0</h2>
+                <span>Awaiting verification</span>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel create-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Create payment</h2>
+                        <p>Submit a simulated payment request.</p>
+                    </div>
+                    <span class="tag">TEST MODE</span>
+                </div>
+
+                <form id="paymentForm">
+                    <label for="amount">Payment amount (₹)</label>
+                    <input id="amount" type="number" min="0.01"
+                           step="0.01" placeholder="Enter amount" required>
+
+                    <label for="idempotencyKey">Idempotency key</label>
+                    <input id="idempotencyKey" type="text"
+                           placeholder="e.g. ORDER_1002" required>
+
+                    <button class="primary-btn" type="submit" id="submitBtn">
+                        Create payment →
+                    </button>
+                </form>
+                <p id="message" class="message"></p>
+            </div>
+
+            <div class="panel info-panel">
+                <p class="eyebrow">RELIABILITY MONITOR</p>
+                <h2>Payment recovery</h2>
+                <p>PayGuard distinguishes permanent declines from temporary failures and uncertain processor responses.</p>
+                <div class="rule"><span class="rule-dot green"></span> Successful payments are never retried.</div>
+                <div class="rule"><span class="rule-dot yellow"></span> Unknown payments must be verified first.</div>
+                <div class="rule"><span class="rule-dot red"></span> Permanent failures cannot be retried.</div>
+            </div>
+        </section>
+
+        <section class="panel transactions-panel">
+            <div class="panel-heading transaction-heading">
+                <div>
+                    <h2>Transaction history</h2>
+                    <p>Monitor and manage payment activity.</p>
+                </div>
+                <select id="statusFilter" onchange="renderPayments()">
+                    <option value="ALL">All statuses</option>
+                    <option value="SUCCESS">Success</option>
+                    <option value="FAILED">Failed</option>
+                    <option value="UNKNOWN">Unknown</option>
+                    <option value="PROCESSING">Processing</option>
+                    <option value="CREATED">Created</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                            <th>FAILURE REASON</th>
+                            <th>RETRIES</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTable">
+                        <tr><td colspan="6">Loading transactions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>PayGuard · Simulated payment reliability platform · No real payments processed</footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
