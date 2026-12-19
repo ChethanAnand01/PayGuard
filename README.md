@@ -124,3 +124,8 @@ This is an educational simulation. It does not process real payments, store card
 Chethan Anand Megavath
 
 Developed as a software engineering portfolio project.
+
+
+## Dashboard Preview
+
+![PayGuard Dashboard](screenshots/dashboard.png)
